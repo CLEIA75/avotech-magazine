@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AvoTech Magazine n°1 : La déontologie de l'avocat face aux défis du numérique</title>
+  <meta name="description" content="AvoTech Magazine n°1, janvier 2023 : la déontologie de l'avocat face aux défis du numérique. Métavers, candidats au bâtonnat sur le divan, article 111, avocat augmenté, cybersécurité.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1b1d21">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="AvoTech Magazine">
+  <meta property="og:title" content="AvoTech Magazine n°1 : La déontologie de l'avocat face aux défis du numérique">
+  <meta property="og:description" content="Le numéro inaugural du magazine AvoTech, janvier 2023 : métavers, candidats au bâtonnat sur le divan, article 111, avocat augmenté, cybersécurité.">
+  <meta property="og:image" content="https://magazine.vrc-agenceia.fr/img/partage-1200x630.jpg">
+  <meta property="og:url" content="https://magazine.vrc-agenceia.fr/">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Couverture du magazine AvoTech n°1, janvier 2023">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" as="image" href="pages/page-001.webp" type="image/webp">
+  <link rel="stylesheet" href="css/lecteur.css">
+</head>
+<body>
+  <a class="evitement" href="#livre">Aller au magazine</a>
+
+  <header class="entete">
+    <div class="entete__titres">
+      <p class="mention">Magazine AvoTech, janvier 2023</p>
+      <h1 class="titre">La déontologie de l'avocat face aux défis du numérique</h1>
+    </div>
+    <div class="entete__actions">
+      <button type="button" class="btn" id="btn-sommaire" aria-label="Ouvrir le sommaire" aria-controls="panneau-sommaire" aria-expanded="false" title="Sommaire">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span class="btn__texte">Sommaire</span>
+      </button>
+      <button type="button" class="btn" id="btn-vignettes" aria-label="Afficher les vignettes des pages" aria-controls="panneau-vignettes" aria-expanded="false" title="Vignettes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>
+        <span class="btn__texte">Pages</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="scene" id="scene">
+    <button type="button" class="fleche fleche--prec" id="fleche-prec" aria-label="Page précédente" title="Page précédente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="support" id="support" role="region" aria-roledescription="magazine" aria-label="Magazine AvoTech n°1">
+      <div class="chargement" id="chargement" role="status">Chargement du magazine…</div>
+    </div>
+    <button type="button" class="fleche fleche--suiv" id="fleche-suiv" aria-label="Page suivante" title="Page suivante">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </main>
+
+  <nav class="commandes" aria-label="Navigation dans le magazine">
+    <div class="commandes__groupe">
+      <button type="button" class="btn btn--icone" id="btn-premiere" aria-label="Première page" title="Première page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="btn btn--icone" id="btn-prec" aria-label="Page précédente" title="Page précédente">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <output class="compteur" id="compteur" aria-live="polite" aria-atomic="true">1 / 62</output>
+      <button type="button" class="btn btn--icone" id="btn-suiv" aria-label="Page suivante" title="Page suivante">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button type="button" class="btn btn--icone" id="btn-derniere" aria-label="Dernière page" title="Dernière page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <label class="glissiere">
+      <span class="visuellement-cache">Aller à la page</span>
+      <input type="range" id="glissiere" min="1" max="62" step="1" value="1" aria-label="Aller à la page">
+    </label>
+    <div class="commandes__groupe">
+      <button type="button" class="btn btn--icone" id="btn-zoom" aria-label="Agrandir la page" title="Agrandir la page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg>
+      </button>
+      <button type="button" class="btn btn--icone" id="btn-plein-ecran" aria-label="Passer en plein écran" title="Plein écran">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <footer class="pied">Valéry Lontchi</footer>
+
+  <!-- Sommaire -->
+  <aside class="panneau panneau--gauche" id="panneau-sommaire" aria-label="Sommaire" hidden>
+    <div class="panneau__tete">
+      <h2>Sommaire</h2>
+      <button type="button" class="btn btn--icone" data-fermer aria-label="Fermer le sommaire" title="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ol class="sommaire" id="liste-sommaire"></ol>
+  </aside>
+
+  <!-- Vignettes -->
+  <aside class="panneau panneau--bas" id="panneau-vignettes" aria-label="Vignettes des pages" hidden>
+    <div class="panneau__tete">
+      <h2>Toutes les pages</h2>
+      <button type="button" class="btn btn--icone" data-fermer aria-label="Fermer les vignettes" title="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="vignettes" id="liste-vignettes"></ul>
+  </aside>
+
+  <div class="voile" id="voile" hidden></div>
+
+  <!-- Agrandissement -->
+  <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Page agrandie" hidden>
+    <div class="zoom__barre">
+      <span class="zoom__num" id="zoom-num">Page 1</span>
+      <div class="commandes__groupe">
+        <button type="button" class="btn btn--icone" id="zoom-prec" aria-label="Page précédente" title="Page précédente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="btn btn--icone" id="zoom-suiv" aria-label="Page suivante" title="Page suivante">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button type="button" class="btn btn--icone" id="zoom-moins" aria-label="Réduire" title="Réduire">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5"/></svg>
+        </button>
+        <button type="button" class="btn btn--icone" id="zoom-plus" aria-label="Agrandir" title="Agrandir">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg>
+        </button>
+        <button type="button" class="btn btn--icone" id="zoom-fermer" aria-label="Fermer l'agrandissement" title="Fermer (Échap)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="zoom__vue" id="zoom-vue">
+      <img id="zoom-img" alt="" draggable="false">
+    </div>
+  </div>
+
+  <noscript><p class="sans-js">Ce lecteur a besoin de JavaScript pour afficher le magazine.</p></noscript>
+
+  <script src="js/vendor/page-flip.browser.js"></script>
+  <script src="js/magazine.js"></script>
+  <script src="js/lecteur.js"></script>
+</body>
+</html>
